@@ -34,6 +34,31 @@ const sampleDrivers: Driver[] = [
   { position: "4", points: "292", wins: "4", Driver: { driverId: "piastri", code: "PIA", givenName: "Oscar", familyName: "Piastri" }, Constructors: [{ name: "McLaren" }] },
   { position: "5", points: "245", wins: "3", Driver: { driverId: "sainz", code: "SAI", givenName: "Carlos", familyName: "Sainz" }, Constructors: [{ name: "Ferrari" }] },
 ];
+type GridDriver = { number: number; name: string; team: string; nationality: string; code: string };
+const currentGrid: GridDriver[] = [
+  { number: 1, name: "Lando Norris", team: "McLaren", nationality: "British", code: "NOR" },
+  { number: 81, name: "Oscar Piastri", team: "McLaren", nationality: "Australian", code: "PIA" },
+  { number: 63, name: "George Russell", team: "Mercedes", nationality: "British", code: "RUS" },
+  { number: 12, name: "Kimi Antonelli", team: "Mercedes", nationality: "Italian", code: "ANT" },
+  { number: 3, name: "Max Verstappen", team: "Red Bull Racing", nationality: "Dutch", code: "VER" },
+  { number: 6, name: "Isack Hadjar", team: "Red Bull Racing", nationality: "French", code: "HAD" },
+  { number: 16, name: "Charles Leclerc", team: "Ferrari", nationality: "Monégasque", code: "LEC" },
+  { number: 44, name: "Lewis Hamilton", team: "Ferrari", nationality: "British", code: "HAM" },
+  { number: 23, name: "Alexander Albon", team: "Williams", nationality: "Thai", code: "ALB" },
+  { number: 55, name: "Carlos Sainz", team: "Williams", nationality: "Spanish", code: "SAI" },
+  { number: 41, name: "Arvid Lindblad", team: "Racing Bulls", nationality: "British", code: "LIN" },
+  { number: 30, name: "Liam Lawson", team: "Racing Bulls", nationality: "New Zealander", code: "LAW" },
+  { number: 14, name: "Fernando Alonso", team: "Aston Martin", nationality: "Spanish", code: "ALO" },
+  { number: 18, name: "Lance Stroll", team: "Aston Martin", nationality: "Canadian", code: "STR" },
+  { number: 51, name: "Rafael Câmara", team: "Haas", nationality: "Brazilian", code: "CAM" },
+  { number: 87, name: "Oliver Bearman", team: "Haas", nationality: "British", code: "BEA" },
+  { number: 27, name: "Nico Hülkenberg", team: "Audi", nationality: "German", code: "HUL" },
+  { number: 5, name: "Gabriel Bortoleto", team: "Audi", nationality: "Brazilian", code: "BOR" },
+  { number: 10, name: "Pierre Gasly", team: "Alpine", nationality: "French", code: "GAS" },
+  { number: 43, name: "Franco Colapinto", team: "Alpine", nationality: "Argentine", code: "COL" },
+  { number: 11, name: "Sergio Pérez", team: "Cadillac", nationality: "Mexican", code: "PER" },
+  { number: 77, name: "Valtteri Bottas", team: "Cadillac", nationality: "Finnish", code: "BOT" },
+];
 const sampleConstructors: Constructor[] = [
   { position: "1", points: "666", wins: "13", Constructor: { constructorId: "mclaren", name: "McLaren" } },
   { position: "2", points: "652", wins: "8", Constructor: { constructorId: "ferrari", name: "Ferrari" } },
@@ -59,7 +84,7 @@ function App() {
     return () => window.clearTimeout(introTimer);
   }, []);
   const [season, setSeason] = useState("2026");
-  const [page, setPage] = useState<"dashboard" | "explorer">("dashboard");
+  const [page, setPage] = useState<"dashboard" | "explorer" | "drivers">("dashboard");
   const [drivers, setDrivers] = useState<Driver[]>(sampleDrivers);
   const [constructors, setConstructors] = useState<Constructor[]>(sampleConstructors);
   const [races, setRaces] = useState<Race[]>(sampleRaces);
@@ -141,7 +166,7 @@ function App() {
         </header>
 
         <section className="page-heading">
-          <div><div className="eyebrow"><span /> THE DATA-DRIVEN SIDE OF FORMULA 1</div><h1>{page === "dashboard" ? "Race intelligence." : "Every circuit. Every story."}</h1><p>{page === "dashboard" ? "The season at a glance. Performance, points and the details behind every result." : "Explore the calendar, discover legendary circuits and dive into each race weekend."}</p></div>
+          <div><div className="eyebrow"><span /> THE DATA-DRIVEN SIDE OF FORMULA 1</div><h1>{page === "dashboard" ? "Race intelligence." : page === "explorer" ? "Every circuit. Every story." : "Meet the grid."}</h1><p>{page === "dashboard" ? "The season at a glance. Performance, points and the details behind every result." : page === "explorer" ? "Explore the calendar, discover legendary circuits and dive into each race weekend." : "Every 2026 race driver, their permanent number and team — all in one place."}</p></div>
           <div className="heading-season"><span>SEASON</span><strong>{season}</strong><small>FIA FORMULA ONE WORLD CHAMPIONSHIP</small></div>
         </section>
 
@@ -176,7 +201,7 @@ function App() {
               <div className="race-strip">{races.slice(0, 4).map((race) => <button className="race-tile" key={race.round} onClick={() => { setSelectedRace(race); setPage("explorer"); }}><span className="round">ROUND {race.round.padStart(2, "0")}</span><strong>{race.raceName}</strong><span>{race.Circuit.Location.locality}, {race.Circuit.Location.country}</span><small>{new Date(race.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</small></button>)}</div>
             </section>
           </>
-        ) : (
+        ) : page === "explorer" ? (
           <section className="explorer-layout">
             <div className="explorer-toolbar"><div><span className="eyebrow">RACE DIRECTORY</span><h2>{races.length} race weekends</h2></div><div className="search-box"><span>⌕</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search race, circuit or country…" /></div></div>
             <div className="explorer-grid">
@@ -190,6 +215,18 @@ function App() {
                   <div className="detail-note">Race results and lap-by-lap telemetry can be connected here as the web backend is integrated with the existing FastF1 analysis modules.</div>
                 </> : <div className="select-prompt"><span>◎</span><h3>Select a race weekend</h3><p>Choose a round from the calendar to inspect its circuit and event details.</p></div>}
               </div>
+            </div>
+          </section>
+        ) : (
+          <section className="driver-directory">
+            <div className="explorer-toolbar">
+              <div><span className="eyebrow">2026 RACE ENTRY LIST</span><h2>{currentGrid.filter((driver) => `${driver.name} ${driver.team} ${driver.number} ${driver.nationality}`.toLowerCase().includes(search.toLowerCase())).length} drivers on the grid</h2></div>
+              <div className="search-box"><span>⌕</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search driver, number or team…" /></div>
+            </div>
+            <div className="driver-table panel"><div className="table-wrap"><table><thead><tr><th>CAR NO.</th><th>DRIVER</th><th>TEAM</th><th>NATIONALITY</th><th>CODE</th></tr></thead><tbody>
+              {currentGrid.filter((driver) => `${driver.name} ${driver.team} ${driver.number} ${driver.nationality}`.toLowerCase().includes(search.toLowerCase())).sort((a, b) => a.number - b.number).map((driver) => <tr key={driver.number}><td><span className="driver-number">{driver.number}</span></td><td><strong>{driver.name}</strong></td><td className="team-name">{driver.team}</td><td>{driver.nationality}</td><td className="driver-code-cell">{driver.code}</td></tr>)}
+            </tbody></table>{currentGrid.filter((driver) => `${driver.name} ${driver.team} ${driver.number} ${driver.nationality}`.toLowerCase().includes(search.toLowerCase())).length === 0 && <div className="empty-state">No drivers match your search.</div>}</div>
+              <div className="panel-foot">2026 FIA Formula One race entry list · 22 drivers · latest confirmed race entries</div>
             </div>
           </section>
         )}
