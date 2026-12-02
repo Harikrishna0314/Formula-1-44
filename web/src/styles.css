@@ -13,3 +13,19 @@
 .intro-car:before{content:"";position:absolute;z-index:-1;right:calc(100% - 18px);top:31px;width:125px;height:2px;background:linear-gradient(90deg,transparent,rgba(240,68,76,.65));box-shadow:0 0 9px rgba(240,68,76,.35)}
 @keyframes apex-f1-drive{0%{transform:translate(-410px,-50%);opacity:0}8%{opacity:1}82%{opacity:1}100%{transform:translate(calc(100vw + 410px),-50%);opacity:0}}
 @media(prefers-reduced-motion:reduce){.f1-intro{display:none}.intro-car{animation:none}}
+
+/* All drivers workspace */
+.driver-directory{padding-top:4px}
+.driver-table{overflow:hidden}
+.driver-table table{min-width:650px}
+.driver-number{display:inline-grid;place-items:center;min-width:42px;height:34px;padding:0 8px;background:#21171d;border:1px solid #583039;border-radius:4px;color:#ff626a;font:800 19px var(--display)}
+.driver-code-cell{font:10px var(--mono);color:#8e98a7;letter-spacing:1px}
+.driver-table tbody tr:hover{background:#171c26}
+@media(max-width:720px){
+  .sidebar{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .brand{grid-column:1/-1}
+  .nav-link{grid-row:2;justify-content:center;gap:5px;padding:9px 3px;font-size:9px;white-space:nowrap}
+  .driver-directory .explorer-toolbar{display:block}
+  .driver-directory .search-box{width:100%}
+  .driver-table{overflow:hidden}
+}
