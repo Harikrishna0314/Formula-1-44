@@ -29,3 +29,19 @@
   .driver-directory .search-box{width:100%}
   .driver-table{overflow:hidden}
 }
+
+/* Team marks and driver nationality flags */
+.team-symbol{display:inline-grid;place-items:center;min-width:38px;height:25px;padding:0 5px;margin-right:10px;border:1px solid #3b414d;border-radius:4px;background:#1a202b;color:#f1f3f6;font:800 10px var(--mono);letter-spacing:.4px;vertical-align:middle}
+.team-mcl{color:#ff8b45;border-color:#74472e;background:#2b1c16}
+.team-mer{color:#c5d5df;border-color:#52636e;background:#1b252c}
+.team-rbr{color:#9db9ff;border-color:#3c4e7d;background:#182139}
+.team-fer{color:#ff7479;border-color:#793b42;background:#2c181c}
+.team-wil{color:#7dbbff;border-color:#345b82;background:#152337}
+.team-vcarb{color:#e6e9ef;border-color:#59616e;background:#242a34}
+.team-amr{color:#78d6b7;border-color:#326d5c;background:#142a25}
+.team-haa{color:#e7e9ed;border-color:#59616e;background:#242a30}
+.team-aud{color:#ef9c9c;border-color:#754444;background:#2c1919}
+.team-alp{color:#ff9ac1;border-color:#78405b;background:#2c1925}
+.team-cad{color:#c6d2df;border-color:#536477;background:#1c2732}
+.nationality-flag{display:inline-block;margin-right:9px;font-size:17px;line-height:1;vertical-align:middle}
+.nationality-name{color:#aeb4bf;font-size:11px;vertical-align:middle}
