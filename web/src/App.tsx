@@ -150,6 +150,7 @@ function App() {
         <div className="side-label">WORKSPACE</div>
         <button className={`nav-link ${page === "dashboard" ? "active" : ""}`} onClick={() => setPage("dashboard")}><span>▦</span> Overview</button>
         <button className={`nav-link ${page === "explorer" ? "active" : ""}`} onClick={() => setPage("explorer")}><span>◎</span> Race & Circuit Explorer</button>
+        <button className={`nav-link ${page === "drivers" ? "active" : ""}`} onClick={() => setPage("drivers")}><span>▤</span> All Drivers</button>
         <div className="sidebar-bottom">
           <div className="status-dot" />
           <div><strong>DATA CONNECTION</strong><small>{source === "api" ? "Jolpica API connected" : source === "loading" ? "Connecting…" : "Sample mode"}</small></div>
