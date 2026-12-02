@@ -59,6 +59,8 @@ const currentGrid: GridDriver[] = [
   { number: 11, name: "Sergio Pérez", team: "Cadillac", nationality: "Mexican", code: "PER" },
   { number: 77, name: "Valtteri Bottas", team: "Cadillac", nationality: "Finnish", code: "BOT" },
 ];
+const teamMark = (team: string) => ({ "McLaren": "MCL", "Mercedes": "MER", "Red Bull Racing": "RBR", "Ferrari": "FER", "Williams": "WIL", "Racing Bulls": "VCARB", "Aston Martin": "AMR", "Haas": "HAA", "Audi": "AUD", "Alpine": "ALP", "Cadillac": "CAD" }[team] ?? team.slice(0, 3).toUpperCase());
+const nationalityFlag = (nationality: string) => ({ "British": "🇬🇧", "Australian": "🇦🇺", "Italian": "🇮🇹", "Dutch": "🇳🇱", "French": "🇫🇷", "Monégasque": "🇲🇨", "Thai": "🇹🇭", "Spanish": "🇪🇸", "New Zealander": "🇳🇿", "Canadian": "🇨🇦", "Brazilian": "🇧🇷", "German": "🇩🇪", "Argentine": "🇦🇷", "Mexican": "🇲🇽", "Finnish": "🇫🇮" }[nationality] ?? "🏁");
 const sampleConstructors: Constructor[] = [
   { position: "1", points: "666", wins: "13", Constructor: { constructorId: "mclaren", name: "McLaren" } },
   { position: "2", points: "652", wins: "8", Constructor: { constructorId: "ferrari", name: "Ferrari" } },
@@ -225,7 +227,7 @@ function App() {
               <div className="search-box"><span>⌕</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search driver, number or team…" /></div>
             </div>
             <div className="driver-table panel"><div className="table-wrap"><table><thead><tr><th>CAR NO.</th><th>DRIVER</th><th>TEAM</th><th>NATIONALITY</th><th>CODE</th></tr></thead><tbody>
-              {currentGrid.filter((driver) => `${driver.name} ${driver.team} ${driver.number} ${driver.nationality}`.toLowerCase().includes(search.toLowerCase())).sort((a, b) => a.number - b.number).map((driver) => <tr key={driver.number}><td><span className="driver-number">{driver.number}</span></td><td><strong>{driver.name}</strong></td><td className="team-name">{driver.team}</td><td>{driver.nationality}</td><td className="driver-code-cell">{driver.code}</td></tr>)}
+              {currentGrid.filter((driver) => `${driver.name} ${driver.team} ${driver.number} ${driver.nationality}`.toLowerCase().includes(search.toLowerCase())).sort((a, b) => a.number - b.number).map((driver) => <tr key={driver.number}><td><span className="driver-number">{driver.number}</span></td><td><strong>{driver.name}</strong></td><td><span className={`team-symbol team-${teamMark(driver.team).toLowerCase()}`}>{teamMark(driver.team)}</span><span className="team-name">{driver.team}</span></td><td><span className="nationality-flag" role="img" aria-label={`${driver.nationality} flag`}>{nationalityFlag(driver.nationality)}</span><span className="nationality-name">{driver.nationality}</span></td><td className="driver-code-cell">{driver.code}</td></tr>)}
             </tbody></table>{currentGrid.filter((driver) => `${driver.name} ${driver.team} ${driver.number} ${driver.nationality}`.toLowerCase().includes(search.toLowerCase())).length === 0 && <div className="empty-state">No drivers match your search.</div>}</div>
               <div className="panel-foot">2026 FIA Formula One race entry list · 22 drivers · latest confirmed race entries</div>
             </div>
