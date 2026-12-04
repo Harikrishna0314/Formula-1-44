@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import podiumData from "../data/podiums.json";
 
 type Driver = {
   position: string;
@@ -35,6 +36,8 @@ const sampleDrivers: Driver[] = [
   { position: "5", points: "245", wins: "3", Driver: { driverId: "sainz", code: "SAI", givenName: "Carlos", familyName: "Sainz" }, Constructors: [{ name: "Ferrari" }] },
 ];
 type GridDriver = { number: number; name: string; team: string; nationality: string; code: string };
+type PodiumDriver = { driver: string; 2024: number; 2025: number; 2026: number; total: number };
+const podiumDrivers = podiumData.drivers as PodiumDriver[];
 const currentGrid: GridDriver[] = [
   { number: 1, name: "Lando Norris", team: "McLaren", nationality: "British", code: "NOR" },
   { number: 81, name: "Oscar Piastri", team: "McLaren", nationality: "Australian", code: "PIA" },
@@ -86,7 +89,7 @@ function App() {
     return () => window.clearTimeout(introTimer);
   }, []);
   const [season, setSeason] = useState("2026");
-  const [page, setPage] = useState<"dashboard" | "explorer" | "drivers">("dashboard");
+  const [page, setPage] = useState<"dashboard" | "explorer" | "drivers" | "podiums">("dashboard");
   const [drivers, setDrivers] = useState<Driver[]>(sampleDrivers);
   const [constructors, setConstructors] = useState<Constructor[]>(sampleConstructors);
   const [races, setRaces] = useState<Race[]>(sampleRaces);
@@ -153,6 +156,7 @@ function App() {
         <button className={`nav-link ${page === "dashboard" ? "active" : ""}`} onClick={() => setPage("dashboard")}><span>▦</span> Overview</button>
         <button className={`nav-link ${page === "explorer" ? "active" : ""}`} onClick={() => setPage("explorer")}><span>◎</span> Race & Circuit Explorer</button>
         <button className={`nav-link ${page === "drivers" ? "active" : ""}`} onClick={() => setPage("drivers")}><span>▤</span> All Drivers</button>
+        <button className={`nav-link ${page === "podiums" ? "active" : ""}`} onClick={() => setPage("podiums")}><span>♛</span> Podium Records</button>
         <div className="sidebar-bottom">
           <div className="status-dot" />
           <div><strong>DATA CONNECTION</strong><small>{source === "api" ? "Jolpica API connected" : source === "loading" ? "Connecting…" : "Sample mode"}</small></div>
@@ -161,7 +165,7 @@ function App() {
 
       <main className="main-content">
         <header className="topbar">
-          <div className="breadcrumb">APEXREPLAY <span>/</span> {page === "dashboard" ? "OVERVIEW" : "RACE EXPLORER"}</div>
+          <div className="breadcrumb">APEXREPLAY <span>/</span> {page === "dashboard" ? "OVERVIEW" : page === "explorer" ? "RACE EXPLORER" : page === "drivers" ? "ALL DRIVERS" : "PODIUM RECORDS"}</div>
           <div className="top-actions">
             <span className={`data-pill ${source}`}><i />{source === "api" ? "API DATA" : source === "loading" ? "LOADING" : "DEMO DATA"}</span>
             <label className="season-select"><span>SEASON</span><select value={season} onChange={(e) => setSeason(e.target.value)}><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select></label>
@@ -169,7 +173,7 @@ function App() {
         </header>
 
         <section className="page-heading">
-          <div><div className="eyebrow"><span /> THE DATA-DRIVEN SIDE OF FORMULA 1</div><h1>{page === "dashboard" ? "Race intelligence." : page === "explorer" ? "Every circuit. Every story." : "Meet the grid."}</h1><p>{page === "dashboard" ? "The season at a glance. Performance, points and the details behind every result." : page === "explorer" ? "Explore the calendar, discover legendary circuits and dive into each race weekend." : "Every 2026 race driver, their permanent number and team — all in one place."}</p></div>
+          <div><div className="eyebrow"><span /> THE DATA-DRIVEN SIDE OF FORMULA 1</div><h1>{page === "dashboard" ? "Race intelligence." : page === "explorer" ? "Every circuit. Every story." : page === "drivers" ? "Meet the grid." : "The podium archive."}</h1><p>{page === "dashboard" ? "The season at a glance. Performance, points and the details behind every result." : page === "explorer" ? "Explore the calendar, discover legendary circuits and dive into each race weekend." : page === "drivers" ? "Every 2026 race driver, their permanent number and team — all in one place." : "Grand Prix top-three finishes across the 2024, 2025 and 2026 seasons."}</p></div>
           <div className="heading-season"><span>SEASON</span><strong>{season}</strong><small>FIA FORMULA ONE WORLD CHAMPIONSHIP</small></div>
         </section>
 
@@ -220,7 +224,7 @@ function App() {
               </div>
             </div>
           </section>
-        ) : (
+        ) : page === "drivers" ? (
           <section className="driver-directory">
             <div className="explorer-toolbar">
               <div><span className="eyebrow">2026 RACE ENTRY LIST</span><h2>{currentGrid.filter((driver) => `${driver.name} ${driver.team} ${driver.number} ${driver.nationality}`.toLowerCase().includes(search.toLowerCase())).length} drivers on the grid</h2></div>
@@ -230,6 +234,26 @@ function App() {
               {currentGrid.filter((driver) => `${driver.name} ${driver.team} ${driver.number} ${driver.nationality}`.toLowerCase().includes(search.toLowerCase())).sort((a, b) => a.number - b.number).map((driver) => <tr key={driver.number}><td><span className="driver-number">{driver.number}</span></td><td><strong>{driver.name}</strong></td><td><span className={`team-symbol team-${teamMark(driver.team).toLowerCase()}`}>{teamMark(driver.team)}</span><span className="team-name">{driver.team}</span></td><td><span className="nationality-flag" role="img" aria-label={`${driver.nationality} flag`}>{nationalityFlag(driver.nationality)}</span><span className="nationality-name">{driver.nationality}</span></td><td className="driver-code-cell">{driver.code}</td></tr>)}
             </tbody></table>{currentGrid.filter((driver) => `${driver.name} ${driver.team} ${driver.number} ${driver.nationality}`.toLowerCase().includes(search.toLowerCase())).length === 0 && <div className="empty-state">No drivers match your search.</div>}</div>
               <div className="panel-foot">2026 FIA Formula One race entry list · 22 drivers · latest confirmed race entries</div>
+            </div>
+          </section>
+        ) : (
+          <section className="podium-directory">
+            <div className="explorer-toolbar">
+              <div><span className="eyebrow">DRIVER HISTORY · 2024–2026</span><h2>{podiumDrivers.length} drivers with recorded podiums</h2></div>
+              <span className="panel-tag">TOP 3 · GRAND PRIX RACES</span>
+            </div>
+            <div className="metric-grid podium-metrics">
+              <Metric label="MOST PODIUMS" value={podiumDrivers[0].driver} detail={podiumDrivers[0].total + " across three seasons"} accent="red" />
+              <Metric label="2024 PODIUMS" value={String(podiumDrivers.reduce((sum, driver) => sum + driver[2024], 0))} detail="Combined driver total" />
+              <Metric label="2025 PODIUMS" value={String(podiumDrivers.reduce((sum, driver) => sum + driver[2025], 0))} detail="Combined driver total" />
+              <Metric label="2026 PODIUMS" value={String(podiumDrivers.reduce((sum, driver) => sum + driver[2026], 0))} detail="Figures supplied for 2026" />
+            </div>
+            <div className="driver-table panel">
+              <div className="panel-heading"><div><span className="eyebrow">PODIUM FINISHES</span><h2>Driver podium standings</h2></div><span className="panel-tag">3-SEASON TOTAL</span></div>
+              <div className="table-wrap"><table><thead><tr><th>POS</th><th>DRIVER</th><th>2024</th><th>2025</th><th>2026*</th><th>TOTAL</th></tr></thead><tbody>
+                {podiumDrivers.map((driver, index) => <tr key={driver.driver}><td className="position">{String(index + 1).padStart(2, "0")}</td><td><strong>{driver.driver}</strong></td><td>{driver[2024]}</td><td>{driver[2025]}</td><td>{driver[2026]}</td><td className="points">{driver.total}</td></tr>)}
+              </tbody></table></div>
+              <div className="panel-foot">A podium is a Grand Prix race finish in 1st, 2nd or 3rd place · *2026 values as supplied</div>
             </div>
           </section>
         )}
