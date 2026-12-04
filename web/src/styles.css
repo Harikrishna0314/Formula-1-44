@@ -184,3 +184,5 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .track-caption{color:#a88bad;letter-spacing:1.15px}
 .track-unavailable{height:238px;display:grid;place-items:center;color:#a88bad;font:10px var(--mono);letter-spacing:1px}
 @media(max-width:720px){.track-art{min-height:220px}.track-art img,.track-unavailable{height:185px}}
+
+.track-caption a{color:#ff79b8;text-decoration:none}.track-caption a:hover{text-decoration:underline;color:#ffd0e7}
