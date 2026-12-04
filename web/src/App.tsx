@@ -1,0 +1,270 @@
+import { useEffect, useMemo, useState } from "react";
+
+type Driver = {
+  position: string;
+  points: string;
+  wins: string;
+  Driver: { driverId: string; code?: string; givenName: string; familyName: string; nationality?: string };
+  Constructors?: { name: string }[];
+};
+type Constructor = {
+  position: string;
+  points: string;
+  wins: string;
+  Constructor: { constructorId: string; name: string; nationality?: string };
+};
+type Race = {
+  round: string;
+  raceName: string;
+  date: string;
+  Circuit: {
+    circuitName: string;
+    circuitId: string;
+    Location: { locality: string; country: string };
+  };
+  Results?: { position: string; Driver: { givenName: string; familyName: string }; Constructor: { name: string } }[];
+};
+type ApiResponse<T> = { MRData?: { StandingsTable?: { StandingsLists?: { DriverStandings?: Driver[]; ConstructorStandings?: Constructor[] }[] }; RaceTable?: { Races?: T[] } } };
+
+const API = "https://api.jolpi.ca/ergast/f1";
+const sampleDrivers: Driver[] = [
+  { position: "1", points: "395", wins: "9", Driver: { driverId: "verstappen", code: "VER", givenName: "Max", familyName: "Verstappen" }, Constructors: [{ name: "Red Bull" }] },
+  { position: "2", points: "374", wins: "7", Driver: { driverId: "norris", code: "NOR", givenName: "Lando", familyName: "Norris" }, Constructors: [{ name: "McLaren" }] },
+  { position: "3", points: "356", wins: "6", Driver: { driverId: "leclerc", code: "LEC", givenName: "Charles", familyName: "Leclerc" }, Constructors: [{ name: "Ferrari" }] },
+  { position: "4", points: "292", wins: "4", Driver: { driverId: "piastri", code: "PIA", givenName: "Oscar", familyName: "Piastri" }, Constructors: [{ name: "McLaren" }] },
+  { position: "5", points: "245", wins: "3", Driver: { driverId: "sainz", code: "SAI", givenName: "Carlos", familyName: "Sainz" }, Constructors: [{ name: "Ferrari" }] },
+];
+type GridDriver = { number: number; name: string; team: string; nationality: string; code: string };
+const currentGrid: GridDriver[] = [
+  { number: 1, name: "Lando Norris", team: "McLaren", nationality: "British", code: "NOR" },
+  { number: 81, name: "Oscar Piastri", team: "McLaren", nationality: "Australian", code: "PIA" },
+  { number: 63, name: "George Russell", team: "Mercedes", nationality: "British", code: "RUS" },
+  { number: 12, name: "Kimi Antonelli", team: "Mercedes", nationality: "Italian", code: "ANT" },
+  { number: 3, name: "Max Verstappen", team: "Red Bull Racing", nationality: "Dutch", code: "VER" },
+  { number: 6, name: "Isack Hadjar", team: "Red Bull Racing", nationality: "French", code: "HAD" },
+  { number: 16, name: "Charles Leclerc", team: "Ferrari", nationality: "Monégasque", code: "LEC" },
+  { number: 44, name: "Lewis Hamilton", team: "Ferrari", nationality: "British", code: "HAM" },
+  { number: 23, name: "Alexander Albon", team: "Williams", nationality: "Thai", code: "ALB" },
+  { number: 55, name: "Carlos Sainz", team: "Williams", nationality: "Spanish", code: "SAI" },
+  { number: 41, name: "Arvid Lindblad", team: "Racing Bulls", nationality: "British", code: "LIN" },
+  { number: 30, name: "Liam Lawson", team: "Racing Bulls", nationality: "New Zealander", code: "LAW" },
+  { number: 14, name: "Fernando Alonso", team: "Aston Martin", nationality: "Spanish", code: "ALO" },
+  { number: 18, name: "Lance Stroll", team: "Aston Martin", nationality: "Canadian", code: "STR" },
+  { number: 51, name: "Rafael Câmara", team: "Haas", nationality: "Brazilian", code: "CAM" },
+  { number: 87, name: "Oliver Bearman", team: "Haas", nationality: "British", code: "BEA" },
+  { number: 27, name: "Nico Hülkenberg", team: "Audi", nationality: "German", code: "HUL" },
+  { number: 5, name: "Gabriel Bortoleto", team: "Audi", nationality: "Brazilian", code: "BOR" },
+  { number: 10, name: "Pierre Gasly", team: "Alpine", nationality: "French", code: "GAS" },
+  { number: 43, name: "Franco Colapinto", team: "Alpine", nationality: "Argentine", code: "COL" },
+  { number: 11, name: "Sergio Pérez", team: "Cadillac", nationality: "Mexican", code: "PER" },
+  { number: 77, name: "Valtteri Bottas", team: "Cadillac", nationality: "Finnish", code: "BOT" },
+];
+const teamMark = (team: string) => ({ "McLaren": "MCL", "Mercedes": "MER", "Red Bull Racing": "RBR", "Ferrari": "FER", "Williams": "WIL", "Racing Bulls": "VCARB", "Aston Martin": "AMR", "Haas": "HAA", "Audi": "AUD", "Alpine": "ALP", "Cadillac": "CAD" }[team] ?? team.slice(0, 3).toUpperCase());
+const nationalityFlag = (nationality: string) => ({ "British": "🇬🇧", "Australian": "🇦🇺", "Italian": "🇮🇹", "Dutch": "🇳🇱", "French": "🇫🇷", "Monégasque": "🇲🇨", "Thai": "🇹🇭", "Spanish": "🇪🇸", "New Zealander": "🇳🇿", "Canadian": "🇨🇦", "Brazilian": "🇧🇷", "German": "🇩🇪", "Argentine": "🇦🇷", "Mexican": "🇲🇽", "Finnish": "🇫🇮" }[nationality] ?? "🏁");
+const sampleConstructors: Constructor[] = [
+  { position: "1", points: "666", wins: "13", Constructor: { constructorId: "mclaren", name: "McLaren" } },
+  { position: "2", points: "652", wins: "8", Constructor: { constructorId: "ferrari", name: "Ferrari" } },
+  { position: "3", points: "589", wins: "9", Constructor: { constructorId: "red_bull", name: "Red Bull" } },
+  { position: "4", points: "468", wins: "4", Constructor: { constructorId: "mercedes", name: "Mercedes" } },
+  { position: "5", points: "94", wins: "0", Constructor: { constructorId: "aston_martin", name: "Aston Martin" } },
+];
+const sampleRaces: Race[] = [
+  { round: "1", raceName: "Australian Grand Prix", date: "2025-03-16", Circuit: { circuitName: "Albert Park Grand Prix Circuit", circuitId: "albert_park", Location: { locality: "Melbourne", country: "Australia" } } },
+  { round: "2", raceName: "Chinese Grand Prix", date: "2025-03-23", Circuit: { circuitName: "Shanghai International Circuit", circuitId: "shanghai", Location: { locality: "Shanghai", country: "China" } } },
+  { round: "3", raceName: "Japanese Grand Prix", date: "2025-04-06", Circuit: { circuitName: "Suzuka International Racing Course", circuitId: "suzuka", Location: { locality: "Suzuka", country: "Japan" } } },
+  { round: "4", raceName: "Bahrain Grand Prix", date: "2025-04-13", Circuit: { circuitName: "Bahrain International Circuit", circuitId: "bahrain", Location: { locality: "Sakhir", country: "Bahrain" } } },
+  { round: "5", raceName: "Saudi Arabian Grand Prix", date: "2025-04-20", Circuit: { circuitName: "Jeddah Corniche Circuit", circuitId: "jeddah", Location: { locality: "Jeddah", country: "Saudi Arabia" } } },
+  { round: "6", raceName: "Miami Grand Prix", date: "2025-05-04", Circuit: { circuitName: "Miami International Autodrome", circuitId: "miami", Location: { locality: "Miami", country: "USA" } } },
+  { round: "7", raceName: "Emilia Romagna Grand Prix", date: "2025-05-18", Circuit: { circuitName: "Autodromo Enzo e Dino Ferrari", circuitId: "imola", Location: { locality: "Imola", country: "Italy" } } },
+  { round: "8", raceName: "Monaco Grand Prix", date: "2025-05-25", Circuit: { circuitName: "Circuit de Monaco", circuitId: "monaco", Location: { locality: "Monte Carlo", country: "Monaco" } } },
+];
+
+function App() {
+  const [showIntro, setShowIntro] = useState(true);
+  useEffect(() => {
+    const introTimer = window.setTimeout(() => setShowIntro(false), 2850);
+    return () => window.clearTimeout(introTimer);
+  }, []);
+  const [season, setSeason] = useState("2026");
+  const [page, setPage] = useState<"dashboard" | "explorer" | "drivers">("dashboard");
+  const [drivers, setDrivers] = useState<Driver[]>(sampleDrivers);
+  const [constructors, setConstructors] = useState<Constructor[]>(sampleConstructors);
+  const [races, setRaces] = useState<Race[]>(sampleRaces);
+  const [source, setSource] = useState<"api" | "sample" | "loading">("loading");
+  const [search, setSearch] = useState("");
+  const [selectedRace, setSelectedRace] = useState<Race | null>(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    async function loadSeason() {
+      setSource("loading");
+      setError("");
+      try {
+        const [driverRes, constructorRes, raceRes] = await Promise.all([
+          fetch(`${API}/${season}/driverStandings/1.json`),
+          fetch(`${API}/${season}/constructorStandings/1.json`),
+          fetch(`${API}/${season}/races.json?limit=100`),
+        ]);
+        if (!driverRes.ok || !constructorRes.ok || !raceRes.ok) throw new Error("The F1 data service is temporarily unavailable.");
+        const [driverJson, constructorJson, raceJson] = await Promise.all([
+          driverRes.json() as Promise<ApiResponse<Race>>,
+          constructorRes.json() as Promise<ApiResponse<Race>>,
+          raceRes.json() as Promise<ApiResponse<Race>>,
+        ]);
+        if (!active) return;
+        const nextDrivers = driverJson.MRData?.StandingsTable?.StandingsLists?.[0]?.DriverStandings ?? [];
+        const nextConstructors = constructorJson.MRData?.StandingsTable?.StandingsLists?.[0]?.ConstructorStandings ?? [];
+        const nextRaces = raceJson.MRData?.RaceTable?.Races ?? [];
+        setDrivers(nextDrivers.length ? nextDrivers : sampleDrivers);
+        setConstructors(nextConstructors.length ? nextConstructors : sampleConstructors);
+        setRaces(nextRaces.length ? nextRaces : sampleRaces);
+        setSource(nextDrivers.length && nextConstructors.length ? "api" : "sample");
+      } catch {
+        if (!active) return;
+        setDrivers(sampleDrivers);
+        setConstructors(sampleConstructors);
+        setRaces(sampleRaces);
+        setSource("sample");
+        setError("Could not reach the live results service. Showing clearly labelled example data instead.");
+      }
+    }
+    loadSeason();
+    return () => { active = false; };
+  }, [season]);
+
+  const filteredRaces = useMemo(() => races.filter((race) =>
+    `${race.raceName} ${race.Circuit.circuitName} ${race.Circuit.Location.country} ${race.Circuit.Location.locality}`.toLowerCase().includes(search.toLowerCase())
+  ), [races, search]);
+
+  const completedRaces = races.filter((race) => new Date(race.date) < new Date()).length;
+  const leader = drivers[0];
+  const maxPoints = Math.max(...drivers.map((d) => Number(d.points)), 1);
+
+  return (
+    <>
+      {showIntro && <F1IntroAnimation />}
+      <div className="app-shell">
+      <aside className="sidebar">
+        <a className="brand" href="#" onClick={(e) => { e.preventDefault(); setPage("dashboard"); }}>
+          <span className="brand-mark">A</span><span>APEX<span className="brand-muted">REPLAY</span><small>F1 INTELLIGENCE</small></span>
+        </a>
+        <div className="side-label">WORKSPACE</div>
+        <button className={`nav-link ${page === "dashboard" ? "active" : ""}`} onClick={() => setPage("dashboard")}><span>▦</span> Overview</button>
+        <button className={`nav-link ${page === "explorer" ? "active" : ""}`} onClick={() => setPage("explorer")}><span>◎</span> Race & Circuit Explorer</button>
+        <button className={`nav-link ${page === "drivers" ? "active" : ""}`} onClick={() => setPage("drivers")}><span>▤</span> All Drivers</button>
+        <div className="sidebar-bottom">
+          <div className="status-dot" />
+          <div><strong>DATA CONNECTION</strong><small>{source === "api" ? "Jolpica API connected" : source === "loading" ? "Connecting…" : "Sample mode"}</small></div>
+        </div>
+      </aside>
+
+      <main className="main-content">
+        <header className="topbar">
+          <div className="breadcrumb">APEXREPLAY <span>/</span> {page === "dashboard" ? "OVERVIEW" : "RACE EXPLORER"}</div>
+          <div className="top-actions">
+            <span className={`data-pill ${source}`}><i />{source === "api" ? "API DATA" : source === "loading" ? "LOADING" : "DEMO DATA"}</span>
+            <label className="season-select"><span>SEASON</span><select value={season} onChange={(e) => setSeason(e.target.value)}><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select></label>
+          </div>
+        </header>
+
+        <section className="page-heading">
+          <div><div className="eyebrow"><span /> THE DATA-DRIVEN SIDE OF FORMULA 1</div><h1>{page === "dashboard" ? "Race intelligence." : page === "explorer" ? "Every circuit. Every story." : "Meet the grid."}</h1><p>{page === "dashboard" ? "The season at a glance. Performance, points and the details behind every result." : page === "explorer" ? "Explore the calendar, discover legendary circuits and dive into each race weekend." : "Every 2026 race driver, their permanent number and team — all in one place."}</p></div>
+          <div className="heading-season"><span>SEASON</span><strong>{season}</strong><small>FIA FORMULA ONE WORLD CHAMPIONSHIP</small></div>
+        </section>
+
+        {error && <div className="notice">ⓘ {error}</div>}
+
+        {page === "dashboard" ? (
+          <>
+            <section className="metric-grid">
+              <Metric label="CHAMPIONSHIP LEADER" value={leader ? `${leader.Driver.givenName} ${leader.Driver.familyName}` : "—"} detail={leader ? `${leader.points} points · P1` : "Standings not available"} accent="red" />
+              <Metric label="ROUNDS IN CALENDAR" value={String(races.length).padStart(2, "0")} detail="Scheduled race weekends" />
+              <Metric label="ROUNDS COMPLETED" value={String(completedRaces).padStart(2, "0")} detail="Based on race dates" />
+              <Metric label="CONSTRUCTORS TRACKED" value={String(constructors.length).padStart(2, "0")} detail="Teams in championship table" />
+            </section>
+
+            <section className="content-grid">
+              <div className="panel standings-panel">
+                <div className="panel-heading"><div><span className="eyebrow">THE GRID</span><h2>Driver standings</h2></div><span className="panel-tag">{season} SEASON</span></div>
+                <div className="table-wrap"><table><thead><tr><th>POS</th><th>DRIVER</th><th>TEAM</th><th>WINS</th><th>POINTS</th></tr></thead><tbody>
+                  {drivers.slice(0, 10).map((driver) => <tr key={driver.Driver.driverId}><td className="position">{String(driver.position).padStart(2, "0")}</td><td><strong>{driver.Driver.givenName} {driver.Driver.familyName}</strong><small className="driver-code">{driver.Driver.code ?? driver.Driver.nationality ?? "F1"}</small></td><td className="team-name">{driver.Constructors?.[0]?.name ?? "—"}</td><td>{driver.wins}</td><td className="points">{driver.points}</td></tr>)}
+                </tbody></table>{drivers.length === 0 && <div className="empty-state">No driver standings have been published for this season yet.</div>}</div>
+                <div className="panel-foot">Official championship order · Jolpica-compatible F1 data</div>
+              </div>
+              <div className="panel performance-panel">
+                <div className="panel-heading"><div><span className="eyebrow">POINTS BATTLE</span><h2>Top driver form</h2></div><span className="chart-unit">PTS</span></div>
+                <div className="bar-chart">{drivers.slice(0, 6).map((driver, i) => <div className="bar-row" key={driver.Driver.driverId}><span className="bar-name">{driver.Driver.code ?? driver.Driver.familyName.slice(0, 3).toUpperCase()}</span><div className="bar-track"><div className={`bar-fill ${i === 0 ? "leader" : ""}`} style={{ width: `${Math.max(3, Number(driver.points) / maxPoints * 100)}%` }} /></div><strong>{driver.points}</strong></div>)}</div>
+                <div className="chart-caption">Championship points · top six drivers</div>
+                <div className="constructor-mini"><div className="mini-heading"><span className="eyebrow">TEAM CHAMPIONSHIP</span><span>TOP 5</span></div>{constructors.slice(0, 5).map((team) => <div className="team-row" key={team.Constructor.constructorId}><span>{team.position.padStart(2, "0")}</span><strong>{team.Constructor.name}</strong><b>{team.points}<small> PTS</small></b></div>)}</div>
+              </div>
+            </section>
+            <section className="panel upcoming-panel">
+              <div className="panel-heading"><div><span className="eyebrow">THE CALENDAR</span><h2>Race weekend radar</h2></div><button className="text-button" onClick={() => setPage("explorer")}>EXPLORE ALL RACES ↗</button></div>
+              <div className="race-strip">{races.slice(0, 4).map((race) => <button className="race-tile" key={race.round} onClick={() => { setSelectedRace(race); setPage("explorer"); }}><span className="round">ROUND {race.round.padStart(2, "0")}</span><strong>{race.raceName}</strong><span>{race.Circuit.Location.locality}, {race.Circuit.Location.country}</span><small>{new Date(race.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</small></button>)}</div>
+            </section>
+          </>
+        ) : page === "explorer" ? (
+          <section className="explorer-layout">
+            <div className="explorer-toolbar"><div><span className="eyebrow">RACE DIRECTORY</span><h2>{races.length} race weekends</h2></div><div className="search-box"><span>⌕</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search race, circuit or country…" /></div></div>
+            <div className="explorer-grid">
+              <div className="race-list">{filteredRaces.map((race) => <button key={race.round} className={`explorer-race ${selectedRace?.round === race.round ? "selected" : ""}`} onClick={() => setSelectedRace(race)}><span className="race-round">R{race.round.padStart(2, "0")}</span><span className="race-info"><strong>{race.raceName}</strong><small>{race.Circuit.circuitName}</small><small>{race.Circuit.Location.locality}, {race.Circuit.Location.country}</small></span><span className="race-date">{new Date(race.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span></button>)}{filteredRaces.length === 0 && <div className="empty-state">No races match that search. Try another circuit or country.</div>}</div>
+              <div className="panel circuit-detail">
+                {selectedRace ? <>
+                  <div className="detail-top"><span className="eyebrow">ROUND {selectedRace.round.padStart(2, "0")} · {season} SEASON</span><span className="detail-date">{new Date(selectedRace.date + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</span></div>
+                  <h2>{selectedRace.raceName}</h2><p className="detail-location">{selectedRace.Circuit.Location.locality}, {selectedRace.Circuit.Location.country}</p>
+                  <div className="track-art"><svg viewBox="0 0 520 250" role="img" aria-label="Decorative circuit route illustration"><path d="M55 145 C42 100 82 54 143 68 L188 81 C220 90 230 37 279 37 L375 40 C420 42 460 72 445 111 L430 145 C418 177 380 181 348 163 L300 135 C266 115 248 164 221 190 L169 217 C124 240 78 209 55 145Z" fill="none" stroke="#292e38" strokeWidth="18" strokeLinecap="round"/><path d="M55 145 C42 100 82 54 143 68 L188 81 C220 90 230 37 279 37 L375 40 C420 42 460 72 445 111 L430 145 C418 177 380 181 348 163 L300 135 C266 115 248 164 221 190 L169 217 C124 240 78 209 55 145Z" fill="none" stroke="#f0444c" strokeWidth="3" strokeDasharray="8 7" strokeLinecap="round"/><circle cx="55" cy="145" r="7" fill="#f0444c"/><text x="67" y="132" fill="#9ca3af" fontSize="11" letterSpacing="2">START / FINISH</text></svg><span className="track-caption">CIRCUIT PROFILE · SCHEMATIC</span></div>
+                  <div className="detail-stats"><div><span>VENUE</span><strong>{selectedRace.Circuit.circuitName}</strong></div><div><span>LOCATION</span><strong>{selectedRace.Circuit.Location.locality}</strong></div><div><span>COUNTRY</span><strong>{selectedRace.Circuit.Location.country}</strong></div></div>
+                  <div className="detail-note">Race results and lap-by-lap telemetry can be connected here as the web backend is integrated with the existing FastF1 analysis modules.</div>
+                </> : <div className="select-prompt"><span>◎</span><h3>Select a race weekend</h3><p>Choose a round from the calendar to inspect its circuit and event details.</p></div>}
+              </div>
+            </div>
+          </section>
+        ) : (
+          <section className="driver-directory">
+            <div className="explorer-toolbar">
+              <div><span className="eyebrow">2026 RACE ENTRY LIST</span><h2>{currentGrid.filter((driver) => `${driver.name} ${driver.team} ${driver.number} ${driver.nationality}`.toLowerCase().includes(search.toLowerCase())).length} drivers on the grid</h2></div>
+              <div className="search-box"><span>⌕</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search driver, number or team…" /></div>
+            </div>
+            <div className="driver-table panel"><div className="table-wrap"><table><thead><tr><th>CAR NO.</th><th>DRIVER</th><th>TEAM</th><th>NATIONALITY</th><th>CODE</th></tr></thead><tbody>
+              {currentGrid.filter((driver) => `${driver.name} ${driver.team} ${driver.number} ${driver.nationality}`.toLowerCase().includes(search.toLowerCase())).sort((a, b) => a.number - b.number).map((driver) => <tr key={driver.number}><td><span className="driver-number">{driver.number}</span></td><td><strong>{driver.name}</strong></td><td><span className={`team-symbol team-${teamMark(driver.team).toLowerCase()}`}>{teamMark(driver.team)}</span><span className="team-name">{driver.team}</span></td><td><span className="nationality-flag" role="img" aria-label={`${driver.nationality} flag`}>{nationalityFlag(driver.nationality)}</span><span className="nationality-name">{driver.nationality}</span></td><td className="driver-code-cell">{driver.code}</td></tr>)}
+            </tbody></table>{currentGrid.filter((driver) => `${driver.name} ${driver.team} ${driver.number} ${driver.nationality}`.toLowerCase().includes(search.toLowerCase())).length === 0 && <div className="empty-state">No drivers match your search.</div>}</div>
+              <div className="panel-foot">2026 FIA Formula One race entry list · 22 drivers · latest confirmed race entries</div>
+            </div>
+          </section>
+        )}
+        <footer><span>APEXREPLAY F1</span><span>BUILT FOR THE DATA BEHIND THE RACING.</span><span>UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH FORMULA 1</span></footer>
+      </main>
+      </div>
+    </>
+  );
+}
+
+function F1IntroAnimation() {
+  return (
+    <div className="f1-intro" aria-hidden="true">
+      <div className="intro-track-line" />
+      <div className="intro-car">
+        <span className="intro-message">Its Hammer Time</span>
+        <svg viewBox="0 0 160 64" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 39h19l10-13h25l12-9h23l15 9h17l18 8 7 5v8h-18a13 13 0 0 0-25 0H57a13 13 0 0 0-25 0H8z" fill="#ed3543"/>
+          <path d="M59 26l12-8h22l12 8z" fill="#252a35"/>
+          <path d="M70 18l5-7h16l6 7z" fill="#ed3543"/>
+          <path d="M10 35h29l-6 6H8zM111 28h20l15 8h-23z" fill="#f7f7f7"/>
+          <path d="M43 28h16l-7 11H35z" fill="#b91f2c"/>
+          <path d="M119 24h19v4h-19zM4 45h26v4H4z" fill="#ed3543"/>
+          <circle cx="44" cy="47" r="10" fill="#090b10" stroke="#8d96a4" strokeWidth="3"/>
+          <circle cx="123" cy="47" r="10" fill="#090b10" stroke="#8d96a4" strokeWidth="3"/>
+          <circle cx="44" cy="47" r="3" fill="#7c8491"/><circle cx="123" cy="47" r="3" fill="#7c8491"/>
+          <path d="M64 39h37" stroke="#ffb3b7" strokeWidth="2" opacity=".75"/>
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+function Metric({ label, value, detail, accent }: { label: string; value: string; detail: string; accent?: string }) {
+  return <div className="metric-card"><span className="metric-label">{label}</span><strong className={accent === "red" ? "metric-highlight" : ""}>{value}</strong><small>{detail}</small><span className="metric-corner" /></div>;
+}
+
+export default App;
