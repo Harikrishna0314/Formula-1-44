@@ -38,6 +38,16 @@ const sampleDrivers: Driver[] = [
 type GridDriver = { number: number; name: string; team: string; nationality: string; code: string };
 type PodiumDriver = { driver: string; 2024: number; 2025: number; 2026: number; total: number };
 const podiumDrivers = podiumData.drivers as PodiumDriver[];
+const circuitLayouts: Record<string, string> = {
+  albert_park: "melbourne-2", shanghai: "shanghai-1", suzuka: "suzuka-1",
+  bahrain: "bahrain-3", jeddah: "jeddah-1", miami: "miami-1",
+  imola: "imola-3", monaco: "monaco-6", catalunya: "catalunya-6",
+  villeneuve: "montreal-1", red_bull_ring: "spielberg-1", silverstone: "silverstone-8",
+  spa: "spa-francorchamps-1", hungaroring: "hungaroring-3", zandvoort: "zandvoort-1",
+  monza: "monza-1", baku: "baku-1", marina_bay: "marina-bay-4",
+  americas: "austin-1", rodriguez: "mexico-city-3", interlagos: "interlagos-2",
+  vegas: "las-vegas-1", losail: "lusail-1", yas_marina: "yas-marina-1",
+};
 const circuitFacts: Record<string, { length: string; turns: string; first: string; fact: string }> = {
   albert_park: { length: "5.278 km", turns: "14", first: "1996", fact: "Albert Park blends fast lakeside straights with tight chicanes. It traditionally hosts the season-opening Australian Grand Prix." },
   shanghai: { length: "5.451 km", turns: "16", first: "2004", fact: "Its opening turns form a tightening spiral before the long back straight, creating one of the calendar's best overtaking opportunities." },
@@ -243,7 +253,7 @@ function App() {
                 {selectedRace ? <>
                   <div className="detail-top"><span className="eyebrow">ROUND {selectedRace.round.padStart(2, "0")} · {season} SEASON</span><span className="detail-date">{new Date(selectedRace.date + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</span></div>
                   <h2>{selectedRace.raceName}</h2><p className="detail-location">{selectedRace.Circuit.Location.locality}, {selectedRace.Circuit.Location.country}</p>
-                  <div className="track-art"><svg viewBox="0 0 520 250" role="img" aria-label="Decorative circuit route illustration"><path d="M55 145 C42 100 82 54 143 68 L188 81 C220 90 230 37 279 37 L375 40 C420 42 460 72 445 111 L430 145 C418 177 380 181 348 163 L300 135 C266 115 248 164 221 190 L169 217 C124 240 78 209 55 145Z" fill="none" stroke="#292e38" strokeWidth="18" strokeLinecap="round"/><path d="M55 145 C42 100 82 54 143 68 L188 81 C220 90 230 37 279 37 L375 40 C420 42 460 72 445 111 L430 145 C418 177 380 181 348 163 L300 135 C266 115 248 164 221 190 L169 217 C124 240 78 209 55 145Z" fill="none" stroke="#f0444c" strokeWidth="3" strokeDasharray="8 7" strokeLinecap="round"/><circle cx="55" cy="145" r="7" fill="#f0444c"/><text x="67" y="132" fill="#9ca3af" fontSize="11" letterSpacing="2">START / FINISH</text></svg><span className="track-caption">CIRCUIT PROFILE · SCHEMATIC</span></div>
+                  <div className="track-art">{circuitLayouts[selectedRace.Circuit.circuitId] ? <img src={`https://raw.githubusercontent.com/f1db/f1db/main/src/assets/circuits/white/${circuitLayouts[selectedRace.Circuit.circuitId]}.svg`} alt={`Authentic track layout for ${selectedRace.Circuit.circuitName}`} loading="lazy" /> : <div className="track-unavailable">Track layout not available yet</div>}<span className="track-caption">AUTHENTIC TRACK LAYOUT · F1DB / CC BY 4.0</span></div>
                   <div className="detail-stats"><div><span>VENUE</span><strong>{selectedRace.Circuit.circuitName}</strong></div><div><span>LOCATION</span><strong>{selectedRace.Circuit.Location.locality}</strong></div><div><span>COUNTRY</span><strong>{selectedRace.Circuit.Location.country}</strong></div></div>
                   {(() => { const facts = circuitFacts[selectedRace.Circuit.circuitId]; return facts ? (
                     <section className="circuit-facts">
