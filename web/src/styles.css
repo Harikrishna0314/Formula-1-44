@@ -102,3 +102,55 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @media(max-width:720px){
   .nav-link.active{box-shadow:inset 0 -2px var(--red)}
 }
+
+
+/* ApexReplay pink theme — retain the dark default surfaces */
+:root{
+  --bg:#090b12;
+  --panel:#111722;
+  --line:#303044;
+  --muted:#a69aaa;
+  --red:#ff4fa3;
+  --blue:#c084fc;
+}
+body{background:var(--bg);color:#f8f4f8}
+.sidebar{background:#100d17;border-right-color:#302238}
+.brand-mark{background:linear-gradient(135deg,#ff8bc4 0%,#ff4fa3 72%)}
+.nav-link.active{background:linear-gradient(90deg,rgba(255,79,163,.2),rgba(192,132,252,.09));box-shadow:inset 3px 0 #ff4fa3}
+.nav-link:hover{background:rgba(255,79,163,.1)}
+.breadcrumb span,.eyebrow>span,.position,.race-round,.heading-season strong,.text-button{color:#ff79b8}
+.eyebrow>span{background:#ff4fa3}
+.metric-card{background:linear-gradient(140deg,#211827,#15121d);border-color:#3a2b40}
+.metric-card>strong.metric-highlight{color:#ff79b8}
+.panel{background:#15121d;border-color:#3a2b40}
+.panel-heading,th,.panel-foot,.constructor-mini{border-color:#35283c}
+.bar-track{background:#302438}
+.bar-fill{background:#8b6b8c}
+.bar-fill.leader{background:linear-gradient(90deg,#ff4fa3,#ff9acb)}
+.bar-row:nth-child(n+2) .bar-fill{background:linear-gradient(90deg,#9b5de5,#d29cff)}
+.panel-tag{border-color:#68436b;color:#e6c4ff;background:rgba(192,132,252,.09)}
+.search-box{border-color:#68436b;background:#181321}
+.search-box:focus-within{border-color:#ff79b8;box-shadow:0 0 0 2px rgba(255,79,163,.15)}
+.season-select select{background:#1b1420;border-color:#5b3b58}
+.season-select select:focus{outline:1px solid #ff79b8}
+.race-tile:hover,.explorer-race:hover{background:#24182a}
+.explorer-race.selected{background:linear-gradient(90deg,rgba(255,79,163,.17),rgba(192,132,252,.09));box-shadow:inset 3px 0 #ff4fa3}
+.race-tile{border-color:#3a2b40}
+.track-art{background:#120e18;border-color:#46304c}
+.track-art svg path:nth-of-type(2){stroke:#c084fc}
+.track-art svg circle{fill:#ff4fa3}
+.detail-stats{border-color:#3a2b40}
+.driver-number{background:rgba(255,79,163,.14);border-color:rgba(255,121,184,.6);color:#ff9acb}
+.team-symbol{border-color:#68436b;background:#21172a}
+.nationality-name{color:#d1bfd4}
+.intro-track-line{background:linear-gradient(90deg,transparent,rgba(255,79,163,.72),rgba(192,132,252,.36),transparent);box-shadow:0 0 14px rgba(255,79,163,.25)}
+.intro-car{filter:drop-shadow(0 7px 12px rgba(255,79,163,.38))}
+.intro-message{text-shadow:0 2px 14px rgba(255,79,163,.65)}
+.intro-car:before{background:linear-gradient(90deg,transparent,rgba(192,132,252,.8));box-shadow:0 0 10px rgba(192,132,252,.4)}
+.intro-car svg path:first-child,.intro-car svg path:nth-of-type(3),.intro-car svg path:nth-of-type(5),.intro-car svg path:nth-of-type(7){fill:#ff4fa3}
+.intro-car svg path:nth-of-type(4){fill:#c084fc}
+.driver-table tbody tr:hover{background:#211827}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ff79b8;outline-offset:2px}
+.status-dot,.data-pill i{background:#ff79b8;box-shadow:0 0 10px rgba(255,121,184,.45)}
+.data-pill.sample i{background:#e2a64a;box-shadow:0 0 9px #e2a64a66}
+@media(max-width:720px){.nav-link.active{box-shadow:inset 0 -2px #ff4fa3}}
