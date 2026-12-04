@@ -1,0 +1,103 @@
+{
+  "metric": "Grand Prix podium finishes",
+  "definition": "Finishing in the top three in a Grand Prix race.",
+  "seasonNote": "2026 figures are the values supplied by the project owner and are not independently verified.",
+  "years": [
+    2024,
+    2025,
+    2026
+  ],
+  "drivers": [
+    {
+      "2024": 14,
+      "2025": 15,
+      "2026": 13,
+      "driver": "Max Verstappen",
+      "total": 42
+    },
+    {
+      "2024": 13,
+      "2025": 18,
+      "2026": 7,
+      "driver": "Lando Norris",
+      "total": 38
+    },
+    {
+      "2024": 8,
+      "2025": 16,
+      "2026": 4,
+      "driver": "Oscar Piastri",
+      "total": 28
+    },
+    {
+      "2024": 13,
+      "2025": 7,
+      "2026": 6,
+      "driver": "Charles Leclerc",
+      "total": 26
+    },
+    {
+      "2024": 4,
+      "2025": 9,
+      "2026": 9,
+      "driver": "George Russell",
+      "total": 22
+    },
+    {
+      "2024": 0,
+      "2025": 3,
+      "2026": 17,
+      "driver": "Kimi Antonelli",
+      "total": 20
+    },
+    {
+      "2024": 5,
+      "2025": 0,
+      "2026": 7,
+      "driver": "Lewis Hamilton",
+      "total": 12
+    },
+    {
+      "2024": 9,
+      "2025": 2,
+      "2026": 0,
+      "driver": "Carlos Sainz",
+      "total": 11
+    },
+    {
+      "2024": 0,
+      "2025": 1,
+      "2026": 3,
+      "driver": "Isack Hadjar",
+      "total": 4
+    },
+    {
+      "2024": 4,
+      "2025": 0,
+      "2026": 0,
+      "driver": "Sergio Perez",
+      "total": 4
+    },
+    {
+      "2024": 1,
+      "2025": 0,
+      "2026": 0,
+      "driver": "Pierre Gasly",
+      "total": 1
+    },
+    {
+      "2024": 1,
+      "2025": 0,
+      "2026": 0,
+      "driver": "Esteban Ocon",
+      "total": 1
+    },
+    {
+      "2024": 0,
+      "2025": 1,
+      "2026": 0,
+      "driver": "Nico Hulkenberg",
+      "total": 1
+    }
+  ]
+}
