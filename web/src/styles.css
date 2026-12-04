@@ -176,3 +176,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .circuit-highlight{margin-top:10px;padding:13px 14px;background:#17121d;border:1px solid #3a2b40;border-radius:5px}
 .circuit-highlight p{font-size:10px;line-height:1.7;color:#b5aab9;margin:0}
 @media(max-width:720px){.facts-grid{grid-template-columns:1fr 1fr}.fact-card:last-child{grid-column:span 2}}
+
+
+/* Authentic circuit maps supplied by F1DB (CC BY 4.0). */
+.track-art{min-height:270px;display:flex;flex-direction:column;justify-content:center;gap:8px;background:radial-gradient(ellipse at center,#211527 0%,#120e18 72%);border-color:#513456;padding:16px}
+.track-art img{display:block;width:100%;height:238px;object-fit:contain;filter:invert(63%) sepia(47%) saturate(1200%) hue-rotate(285deg) brightness(108%) contrast(105%) drop-shadow(0 0 7px #ff4fa366)}
+.track-caption{color:#a88bad;letter-spacing:1.15px}
+.track-unavailable{height:238px;display:grid;place-items:center;color:#a88bad;font:10px var(--mono);letter-spacing:1px}
+@media(max-width:720px){.track-art{min-height:220px}.track-art img,.track-unavailable{height:185px}}
