@@ -38,6 +38,32 @@ const sampleDrivers: Driver[] = [
 type GridDriver = { number: number; name: string; team: string; nationality: string; code: string };
 type PodiumDriver = { driver: string; 2024: number; 2025: number; 2026: number; total: number };
 const podiumDrivers = podiumData.drivers as PodiumDriver[];
+const circuitFacts: Record<string, { length: string; turns: string; first: string; fact: string }> = {
+  albert_park: { length: "5.278 km", turns: "14", first: "1996", fact: "Albert Park blends fast lakeside straights with tight chicanes. It traditionally hosts the season-opening Australian Grand Prix." },
+  shanghai: { length: "5.451 km", turns: "16", first: "2004", fact: "Its opening turns form a tightening spiral before the long back straight, creating one of the calendar's best overtaking opportunities." },
+  suzuka: { length: "5.807 km", turns: "18", first: "1987", fact: "Suzuka is famous for its figure-eight layout, the Esses and the high-speed 130R corner. It is a favourite among drivers." },
+  bahrain: { length: "5.412 km", turns: "15", first: "2004", fact: "The desert setting brings dramatic temperature changes after sunset, while heavy braking zones make the circuit a strong overtaking venue." },
+  jeddah: { length: "6.174 km", turns: "27", first: "2021", fact: "Jeddah is one of F1's fastest street circuits, with sweeping high-speed corners running alongside the Red Sea." },
+  miami: { length: "5.412 km", turns: "19", first: "2022", fact: "The circuit winds around the Hard Rock Stadium campus and features a tight, bumpy section beneath elevated roadway ramps." },
+  imola: { length: "4.909 km", turns: "19", first: "1980", fact: "Imola follows the natural flow of the Santerno river valley. Its old-school layout includes the demanding Acque Minerali and Rivazza corners." },
+  monaco: { length: "3.337 km", turns: "19", first: "1950", fact: "Monaco is the calendar's tightest and most unforgiving street circuit. The tunnel-to-chicane sequence is one of its signature sections." },
+  barcelona: { length: "4.657 km", turns: "14", first: "1991", fact: "The Circuit de Barcelona-Catalunya combines a long main straight, technical middle sector and several different corner types." },
+  villeneuve: { length: "4.361 km", turns: "14", first: "1978", fact: "The Circuit Gilles-Villeneuve is built on Notre-Dame Island. Its final chicane is famous for the 'Wall of Champions'." },
+  red_bull_ring: { length: "4.318 km", turns: "10", first: "1970", fact: "Set in the Styrian hills, the Red Bull Ring is short, quick and defined by steep climbs and heavy-braking overtaking zones." },
+  silverstone: { length: "5.891 km", turns: "18", first: "1950", fact: "Silverstone hosted the first Formula One World Championship Grand Prix in 1950. Copse, Maggotts and Becketts form a legendary fast sequence." },
+  spa: { length: "7.004 km", turns: "19", first: "1950", fact: "Spa-Francorchamps is one of the longest circuits on the calendar. Eau Rouge and Raidillon climb sharply through a sweeping change of direction." },
+  hungaroring: { length: "4.381 km", turns: "14", first: "1986", fact: "The Hungaroring is a narrow, twisty circuit where qualifying position and tyre strategy often matter because overtaking is difficult." },
+  zandvoort: { length: "4.259 km", turns: "14", first: "1952", fact: "Zandvoort is known for its banked corners, especially the steep Hugenholtzbocht and final Arie Luyendykbocht." },
+  monza: { length: "5.793 km", turns: "11", first: "1950", fact: "Known as the Temple of Speed, Monza has long full-throttle sections, low-downforce setups and the famous Parabolica (Curva Alboreto)." },
+  baku: { length: "6.003 km", turns: "20", first: "2016", fact: "Baku pairs an extremely long seafront straight with a very narrow old-city section beside the medieval walls." },
+  marina_bay: { length: "4.940 km", turns: "19", first: "2008", fact: "Singapore hosted F1's first night race in 2008. The humid street circuit is physically demanding and surrounded by the city skyline." },
+  americas: { length: "5.513 km", turns: "20", first: "2012", fact: "The Circuit of The Americas rises steeply into Turn 1, then mixes inspired corner sequences with a long back straight." },
+  rodriguez: { length: "4.304 km", turns: "17", first: "1963", fact: "The Autódromo Hermanos Rodríguez sits at high altitude. The stadium section through the Foro Sol baseball ground is unique on the calendar." },
+  interlagos: { length: "4.309 km", turns: "15", first: "1973", fact: "Interlagos runs anti-clockwise and undulates dramatically. Its short lap and changeable weather often produce unpredictable races." },
+  vegas: { length: "6.201 km", turns: "17", first: "2023", fact: "The Las Vegas Strip Circuit races past the city's famous hotels and landmarks, with a very long straight along the Strip." },
+  losail: { length: "5.419 km", turns: "16", first: "2021", fact: "Lusail is a flowing, high-speed circuit with many medium- and high-speed corners that place sustained load on the tyres." },
+  yas_marina: { length: "5.281 km", turns: "16", first: "2009", fact: "Yas Marina's race begins in daylight and finishes under lights. The circuit wraps around the marina and passes beneath the W Hotel." },
+};
 const currentGrid: GridDriver[] = [
   { number: 1, name: "Lando Norris", team: "McLaren", nationality: "British", code: "NOR" },
   { number: 81, name: "Oscar Piastri", team: "McLaren", nationality: "Australian", code: "PIA" },
@@ -219,7 +245,22 @@ function App() {
                   <h2>{selectedRace.raceName}</h2><p className="detail-location">{selectedRace.Circuit.Location.locality}, {selectedRace.Circuit.Location.country}</p>
                   <div className="track-art"><svg viewBox="0 0 520 250" role="img" aria-label="Decorative circuit route illustration"><path d="M55 145 C42 100 82 54 143 68 L188 81 C220 90 230 37 279 37 L375 40 C420 42 460 72 445 111 L430 145 C418 177 380 181 348 163 L300 135 C266 115 248 164 221 190 L169 217 C124 240 78 209 55 145Z" fill="none" stroke="#292e38" strokeWidth="18" strokeLinecap="round"/><path d="M55 145 C42 100 82 54 143 68 L188 81 C220 90 230 37 279 37 L375 40 C420 42 460 72 445 111 L430 145 C418 177 380 181 348 163 L300 135 C266 115 248 164 221 190 L169 217 C124 240 78 209 55 145Z" fill="none" stroke="#f0444c" strokeWidth="3" strokeDasharray="8 7" strokeLinecap="round"/><circle cx="55" cy="145" r="7" fill="#f0444c"/><text x="67" y="132" fill="#9ca3af" fontSize="11" letterSpacing="2">START / FINISH</text></svg><span className="track-caption">CIRCUIT PROFILE · SCHEMATIC</span></div>
                   <div className="detail-stats"><div><span>VENUE</span><strong>{selectedRace.Circuit.circuitName}</strong></div><div><span>LOCATION</span><strong>{selectedRace.Circuit.Location.locality}</strong></div><div><span>COUNTRY</span><strong>{selectedRace.Circuit.Location.country}</strong></div></div>
-                  <div className="detail-note">Race results and lap-by-lap telemetry can be connected here as the web backend is integrated with the existing FastF1 analysis modules.</div>
+                  {(() => { const facts = circuitFacts[selectedRace.Circuit.circuitId]; return facts ? (
+                    <section className="circuit-facts">
+                      <div className="facts-heading"><span className="eyebrow">CIRCUIT QUICK FACTS</span><span className="facts-source">TRACK PROFILE</span></div>
+                      <div className="facts-grid">
+                        <div className="fact-card"><span>TRACK LENGTH</span><strong>{facts.length}</strong></div>
+                        <div className="fact-card"><span>NUMBER OF TURNS</span><strong>{facts.turns}</strong></div>
+                        <div className="fact-card"><span>FIRST F1 GRAND PRIX</span><strong>{facts.first}</strong></div>
+                      </div>
+                      <div className="circuit-highlight"><span>WHAT MAKES IT SPECIAL</span><p>{facts.fact}</p></div>
+                    </section>
+                  ) : (
+                    <section className="circuit-facts">
+                      <div className="facts-heading"><span className="eyebrow">CIRCUIT NOTES</span><span className="facts-source">PROFILE</span></div>
+                      <div className="circuit-highlight"><span>ABOUT THIS VENUE</span><p>{selectedRace.Circuit.circuitName} is located in {selectedRace.Circuit.Location.locality}, {selectedRace.Circuit.Location.country}. Detailed track statistics and historical highlights will be added to this circuit profile.</p></div>
+                    </section>
+                  ); })()}
                 </> : <div className="select-prompt"><span>◎</span><h3>Select a race weekend</h3><p>Choose a round from the calendar to inspect its circuit and event details.</p></div>}
               </div>
             </div>
