@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import podiumData from "../data/podiums.json";
+import podiumData from "./data/podiums.json";
 
 type Driver = {
   position: string;
