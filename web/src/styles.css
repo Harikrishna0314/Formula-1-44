@@ -154,3 +154,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .status-dot,.data-pill i{background:#ff79b8;box-shadow:0 0 10px rgba(255,121,184,.45)}
 .data-pill.sample i{background:#e2a64a;box-shadow:0 0 9px #e2a64a66}
 @media(max-width:720px){.nav-link.active{box-shadow:inset 0 -2px #ff4fa3}}
+
+/* Historical podium records */
+.podium-directory{padding-top:4px}
+.podium-directory .podium-metrics{margin-top:18px}
+.podium-directory .driver-table{margin-top:14px}
+.podium-directory .driver-table table{min-width:520px}
+.podium-directory td:nth-child(n+3){font-family:var(--mono);font-variant-numeric:tabular-nums}
+.podium-directory td:last-child{color:var(--red);font-weight:700}
+@media(max-width:720px){.podium-directory .explorer-toolbar{display:flex;align-items:center;gap:10px}.podium-directory .panel-tag{white-space:nowrap}}
