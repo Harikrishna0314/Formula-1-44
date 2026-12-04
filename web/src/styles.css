@@ -163,3 +163,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .podium-directory td:nth-child(n+3){font-family:var(--mono);font-variant-numeric:tabular-nums}
 .podium-directory td:last-child{color:var(--red);font-weight:700}
 @media(max-width:720px){.podium-directory .explorer-toolbar{display:flex;align-items:center;gap:10px}.podium-directory .panel-tag{white-space:nowrap}}
+
+
+.circuit-facts{padding-top:16px}
+.facts-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.facts-heading .eyebrow{font-size:9px}
+.facts-source{font:8px var(--mono);letter-spacing:1px;color:#8b7294}
+.facts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.fact-card{background:#17121d;border:1px solid #3a2b40;border-radius:5px;padding:12px}
+.fact-card span,.circuit-highlight>span{display:block;font:8px var(--mono);letter-spacing:1px;color:#93859a;margin-bottom:7px}
+.fact-card strong{font:700 19px var(--display);color:#ff79b8}
+.circuit-highlight{margin-top:10px;padding:13px 14px;background:#17121d;border:1px solid #3a2b40;border-radius:5px}
+.circuit-highlight p{font-size:10px;line-height:1.7;color:#b5aab9;margin:0}
+@media(max-width:720px){.facts-grid{grid-template-columns:1fr 1fr}.fact-card:last-child{grid-column:span 2}}
