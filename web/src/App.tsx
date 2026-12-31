@@ -471,6 +471,20 @@ function App() {
               <div className="panel-foot">2026 FIA Formula One race entry list · 22 drivers · latest confirmed race entries</div>
             </div>
           </section>
+        ) : page === "history" ? (
+          <section className="history-workspace">
+            <div className="history-overview">
+              <div><span className="eyebrow">THE SPORT THROUGH THE YEARS</span><h2>30 defining moments</h2><p>From the first World Championship race at Silverstone to the modern era, revisit the milestones, rivalries and unforgettable victories of Formula 1.</p></div>
+              <div className="history-count"><strong>1950—2024</strong><span>74 YEARS OF F1 HISTORY</span></div>
+            </div>
+            <div className="history-timeline">
+              {f1History.map((event, index) => <article className="history-event" key={event.year + "-" + index}>
+                <div className="history-year"><span>{event.year}</span><i /></div>
+                <div className="history-card"><div className="history-card-meta"><span>{event.era.toUpperCase()}</span><span>MOMENT {String(index + 1).padStart(2, "0")}</span></div><h3>{event.title}</h3><p>{event.description}</p></div>
+              </article>)}
+            </div>
+            <div className="panel-foot history-foot">A fan-curated timeline of notable Formula 1 moments · 30 entries</div>
+          </section>
         ) : (
           <section className="podium-directory">
             <div className="explorer-toolbar">
