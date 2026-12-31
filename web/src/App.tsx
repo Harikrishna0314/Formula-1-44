@@ -74,6 +74,189 @@ const circuitFacts: Record<string, { length: string; turns: string; first: strin
   losail: { length: "5.419 km", turns: "16", first: "2021", fact: "Lusail is a flowing, high-speed circuit with many medium- and high-speed corners that place sustained load on the tyres." },
   yas_marina: { length: "5.281 km", turns: "16", first: "2009", fact: "Yas Marina's race begins in daylight and finishes under lights. The circuit wraps around the marina and passes beneath the W Hotel." },
 };
+type HistoryEvent = { year: number; title: string; description: string; era: string };
+const f1History: HistoryEvent[] = [
+  {
+    "year": 1950,
+    "title": "The First-Ever F1 World Championship Race",
+    "description": "Giuseppe Farina wins the inaugural British Grand Prix at Silverstone, beginning the Formula 1 World Championship era.",
+    "era": "Foundations"
+  },
+  {
+    "year": 1955,
+    "title": "Stirling Moss Wins at Aintree",
+    "description": "Moss wins the British Grand Prix in front of his home crowd, becoming the first British driver to win the race in the championship era.",
+    "era": "Foundations"
+  },
+  {
+    "year": 1961,
+    "title": "Ferrari's First Dominant Championship",
+    "description": "Phil Hill becomes America's first F1 World Champion, driving for Ferrari.",
+    "era": "Foundations"
+  },
+  {
+    "year": 1966,
+    "title": "Jack Brabham's Historic Championship",
+    "description": "Jack Brabham becomes the first driver to win a championship in a car carrying his own name.",
+    "era": "Foundations"
+  },
+  {
+    "year": 1968,
+    "title": "Graham Hill Wins His Second Championship",
+    "description": "Graham Hill triumphs in a season marked by the tragic loss of his teammate Jim Clark.",
+    "era": "Foundations"
+  },
+  {
+    "year": 1970,
+    "title": "Jochen Rindt's Posthumous Championship",
+    "description": "Rindt becomes the only driver in F1 history to win the World Championship posthumously.",
+    "era": "Groundbreakers"
+  },
+  {
+    "year": 1976,
+    "title": "James Hunt vs Niki Lauda",
+    "description": "One of the greatest rivalries in motorsport history. Lauda returns just weeks after his horrific Nürburgring crash to challenge Hunt.",
+    "era": "Groundbreakers"
+  },
+  {
+    "year": 1976,
+    "title": "Lauda's Fuji Withdrawal",
+    "description": "In dangerous wet conditions at Fuji, Lauda retires from the race, sacrificing his championship lead. Hunt eventually wins the title by one point.",
+    "era": "Groundbreakers"
+  },
+  {
+    "year": 1979,
+    "title": "Gilles Villeneuve vs René Arnoux",
+    "description": "Their extraordinary wheel-to-wheel battle at the French Grand Prix becomes one of the greatest racing duels ever.",
+    "era": "Groundbreakers"
+  },
+  {
+    "year": 1982,
+    "title": "Keke Rosberg's Unexpected Championship",
+    "description": "Rosberg wins the championship in a chaotic season featuring multiple race winners.",
+    "era": "Groundbreakers"
+  },
+  {
+    "year": 1986,
+    "title": "Mansell's Championship Heartbreak",
+    "description": "Nigel Mansell suffers a tyre failure in the Australian GP, losing his chance at the championship. Alain Prost takes the title.",
+    "era": "Groundbreakers"
+  },
+  {
+    "year": 1988,
+    "title": "McLaren's Dominant Season",
+    "description": "Senna and Prost win 15 of 16 races, creating one of the most dominant seasons in F1 history.",
+    "era": "Icons"
+  },
+  {
+    "year": 1989,
+    "title": "Senna and Prost's Suzuka Collision",
+    "description": "Their rivalry reaches breaking point when they collide at the Japanese Grand Prix.",
+    "era": "Icons"
+  },
+  {
+    "year": 1992,
+    "title": "Mansell Finally Becomes Champion",
+    "description": "After years of heartbreak, Nigel Mansell dominates the season and finally wins his first World Championship.",
+    "era": "Icons"
+  },
+  {
+    "year": 1993,
+    "title": "Senna's Donington Masterclass",
+    "description": "Senna produces an extraordinary opening lap in wet conditions, passing several rivals to take the lead.",
+    "era": "Icons"
+  },
+  {
+    "year": 1994,
+    "title": "Michael Schumacher's First Championship",
+    "description": "Schumacher wins his first title after a controversial collision with Damon Hill in Adelaide.",
+    "era": "Icons"
+  },
+  {
+    "year": 1996,
+    "title": "Damon Hill's Emotional Championship",
+    "description": "Hill becomes World Champion, following in the footsteps of his father Graham Hill.",
+    "era": "Icons"
+  },
+  {
+    "year": 1998,
+    "title": "Mika Häkkinen Wins His First Championship",
+    "description": "Häkkinen defeats Schumacher in a thrilling title battle, beginning a memorable rivalry.",
+    "era": "Icons"
+  },
+  {
+    "year": 1999,
+    "title": "Ferrari Ends Its Constructors' Championship Drought",
+    "description": "Ferrari wins its first Constructors' Championship since 1983.",
+    "era": "Icons"
+  },
+  {
+    "year": 2003,
+    "title": "Kimi Räikkönen's Championship Challenge",
+    "description": "Räikkönen pushes Schumacher to the final race, losing the championship by just two points.",
+    "era": "Modern Era"
+  },
+  {
+    "year": 2005,
+    "title": "Alonso Ends Schumacher's Dominance",
+    "description": "Fernando Alonso becomes the youngest World Champion at the time, ending Schumacher's five-year championship streak.",
+    "era": "Modern Era"
+  },
+  {
+    "year": 2007,
+    "title": "Kimi Räikkönen's Incredible Comeback",
+    "description": "Räikkönen wins the championship by one point after entering the final race third in the standings.",
+    "era": "Modern Era"
+  },
+  {
+    "year": 2009,
+    "title": "Vettel's First F1 Victory",
+    "description": "Sebastian Vettel wins the Chinese Grand Prix, delivering Red Bull Racing its first-ever victory.",
+    "era": "Modern Era"
+  },
+  {
+    "year": 2012,
+    "title": "The Brazilian Grand Prix Finale",
+    "description": "Vettel recovers from a difficult opening lap and finishes third, securing his third consecutive championship.",
+    "era": "Modern Era"
+  },
+  {
+    "year": 2014,
+    "title": "Mercedes Begins Its Hybrid-Era Dominance",
+    "description": "Lewis Hamilton wins the first of his championships with Mercedes, beginning a remarkable period of success.",
+    "era": "Hybrid Era"
+  },
+  {
+    "year": 2016,
+    "title": "Nico Rosberg Finally Defeats Hamilton",
+    "description": "Rosberg wins his first World Championship and announces his retirement just five days later.",
+    "era": "Hybrid Era"
+  },
+  {
+    "year": 2019,
+    "title": "Charles Leclerc's Emotional First Victory",
+    "description": "Leclerc wins the Belgian Grand Prix, dedicating his victory to his late friend Anthoine Hubert.",
+    "era": "Hybrid Era"
+  },
+  {
+    "year": 2020,
+    "title": "Lewis Hamilton Equals Schumacher's Seven Titles",
+    "description": "Hamilton wins the Turkish Grand Prix and secures his seventh World Championship.",
+    "era": "Hybrid Era"
+  },
+  {
+    "year": 2021,
+    "title": "Daniel Ricciardo Wins at Monza",
+    "description": "Ricciardo leads a McLaren one-two finish, delivering the team's first victory since 2012.",
+    "era": "Modern Era"
+  },
+  {
+    "year": 2024,
+    "title": "Lewis Hamilton's Emotional Ferrari Announcement",
+    "description": "Hamilton announces his move to Ferrari, marking the beginning of a new chapter in one of F1's greatest careers.",
+    "era": "Modern Era"
+  }
+];
 const currentGrid: GridDriver[] = [
   { number: 1, name: "Lando Norris", team: "McLaren", nationality: "British", code: "NOR" },
   { number: 81, name: "Oscar Piastri", team: "McLaren", nationality: "Australian", code: "PIA" },
@@ -125,7 +308,7 @@ function App() {
     return () => window.clearTimeout(introTimer);
   }, []);
   const [season, setSeason] = useState("2026");
-  const [page, setPage] = useState<"dashboard" | "explorer" | "drivers" | "podiums">("dashboard");
+  const [page, setPage] = useState<"dashboard" | "explorer" | "drivers" | "podiums" | "history">("dashboard");
   const [drivers, setDrivers] = useState<Driver[]>(sampleDrivers);
   const [constructors, setConstructors] = useState<Constructor[]>(sampleConstructors);
   const [races, setRaces] = useState<Race[]>(sampleRaces);
@@ -193,6 +376,7 @@ function App() {
         <button className={`nav-link ${page === "explorer" ? "active" : ""}`} onClick={() => setPage("explorer")}><span>◎</span> Race & Circuit Explorer</button>
         <button className={`nav-link ${page === "drivers" ? "active" : ""}`} onClick={() => setPage("drivers")}><span>▤</span> All Drivers</button>
         <button className={`nav-link ${page === "podiums" ? "active" : ""}`} onClick={() => setPage("podiums")}><span>♛</span> Podium Records</button>
+        <button className={`nav-link ${page === "history" ? "active" : ""}`} onClick={() => setPage("history")}><span>◷</span> F1 History</button>
         <div className="sidebar-bottom">
           <div className="status-dot" />
           <div><strong>DATA CONNECTION</strong><small>{source === "api" ? "Jolpica API connected" : source === "loading" ? "Connecting…" : "Sample mode"}</small></div>
@@ -201,7 +385,7 @@ function App() {
 
       <main className="main-content">
         <header className="topbar">
-          <div className="breadcrumb">APEXREPLAY <span>/</span> {page === "dashboard" ? "OVERVIEW" : page === "explorer" ? "RACE EXPLORER" : page === "drivers" ? "ALL DRIVERS" : "PODIUM RECORDS"}</div>
+          <div className="breadcrumb">APEXREPLAY <span>/</span> {page === "dashboard" ? "OVERVIEW" : page === "explorer" ? "RACE EXPLORER" : page === "drivers" ? "ALL DRIVERS" : page === "podiums" ? "PODIUM RECORDS" : "F1 HISTORY"}</div>
           <div className="top-actions">
             <span className={`data-pill ${source}`}><i />{source === "api" ? "API DATA" : source === "loading" ? "LOADING" : "DEMO DATA"}</span>
             <label className="season-select"><span>SEASON</span><select value={season} onChange={(e) => setSeason(e.target.value)}><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select></label>
@@ -209,7 +393,7 @@ function App() {
         </header>
 
         <section className="page-heading">
-          <div><div className="eyebrow"><span /> THE DATA-DRIVEN SIDE OF FORMULA 1</div><h1>{page === "dashboard" ? "Race intelligence." : page === "explorer" ? "Every circuit. Every story." : page === "drivers" ? "Meet the grid." : "The podium archive."}</h1><p>{page === "dashboard" ? "The season at a glance. Performance, points and the details behind every result." : page === "explorer" ? "Explore the calendar, discover legendary circuits and dive into each race weekend." : page === "drivers" ? "Every 2026 race driver, their permanent number and team — all in one place." : "Grand Prix top-three finishes across the 2024, 2025 and 2026 seasons."}</p></div>
+          <div><div className="eyebrow"><span /> THE DATA-DRIVEN SIDE OF FORMULA 1</div><h1>{page === "dashboard" ? "Race intelligence." : page === "explorer" ? "Every circuit. Every story." : page === "drivers" ? "Meet the grid." : page === "podiums" ? "The podium archive." : "Decades of racing history."}</h1><p>{page === "dashboard" ? "The season at a glance. Performance, points and the details behind every result." : page === "explorer" ? "Explore the calendar, discover legendary circuits and dive into each race weekend." : page === "drivers" ? "Every 2026 race driver, their permanent number and team — all in one place." : page === "podiums" ? "Grand Prix top-three finishes across the 2024, 2025 and 2026 seasons." : "Explore 30 landmark moments that shaped the Formula One World Championship."}</p></div>
           <div className="heading-season"><span>SEASON</span><strong>{season}</strong><small>FIA FORMULA ONE WORLD CHAMPIONSHIP</small></div>
         </section>
 
