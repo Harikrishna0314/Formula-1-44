@@ -186,3 +186,25 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @media(max-width:720px){.track-art{min-height:220px}.track-art img,.track-unavailable{height:185px}}
 
 .track-caption a{color:#ff79b8;text-decoration:none}.track-caption a:hover{text-decoration:underline;color:#ffd0e7}
+
+
+.history-workspace{max-width:1120px;margin:0 auto}
+.history-overview{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:22px 24px;margin-bottom:22px;background:linear-gradient(120deg,#211525,#15111c);border:1px solid #49304b;border-left:3px solid #ff4fa3;border-radius:7px}
+.history-overview h2{font:700 25px var(--display);margin:7px 0}
+.history-overview p{max-width:650px;margin:0;color:#a99cad;font-size:12px;line-height:1.7}
+.history-count{display:flex;flex-direction:column;align-items:flex-end;gap:6px;white-space:nowrap}
+.history-count strong{font:700 22px var(--display);color:#ff79b8}
+.history-count span{font:8px var(--mono);letter-spacing:1px;color:#99869d}
+.history-timeline{position:relative;display:flex;flex-direction:column;gap:13px}
+.history-timeline:before{content:"";position:absolute;left:82px;top:10px;bottom:12px;width:1px;background:linear-gradient(#ff4fa3,#764a83 70%,#3b2b40)}
+.history-event{position:relative;display:grid;grid-template-columns:83px minmax(0,1fr);gap:18px;align-items:start}
+.history-year{position:relative;display:flex;justify-content:flex-start;padding-top:17px}
+.history-year span{font:700 15px var(--display);color:#ff79b8}
+.history-year i{position:absolute;right:-5px;top:20px;width:10px;height:10px;border-radius:50%;background:#ff4fa3;box-shadow:0 0 0 4px #ff4fa322,0 0 12px #ff4fa366}
+.history-card{padding:15px 18px;background:#15121b;border:1px solid #302638;border-radius:6px;transition:border-color .2s,transform .2s}
+.history-card:hover{border-color:#a64e89;transform:translateX(3px)}
+.history-card-meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:7px;font:8px var(--mono);letter-spacing:1px;color:#a88bad}
+.history-card h3{font:700 17px var(--display);margin:0 0 7px;color:#f4edf5}
+.history-card p{font-size:11px;line-height:1.7;color:#b3a9b7;margin:0}
+.history-foot{margin-top:18px}
+@media(max-width:650px){.history-overview{align-items:flex-start;flex-direction:column}.history-count{align-items:flex-start}.history-timeline:before{left:58px}.history-event{grid-template-columns:59px minmax(0,1fr);gap:12px}.history-year span{font-size:13px}.history-year i{right:-5px}.history-card{padding:12px}.history-card h3{font-size:15px}}
